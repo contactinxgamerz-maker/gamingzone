@@ -1,0 +1,35 @@
+{
+  "name": "gamingzone",
+  "version": "1.0.0",
+  "description": "INX-GAMERZ Studio Gaming website dashboard page. Its a static website containing information of live gameplay & description etc.",
+  "main": "server.js",
+  "scripts": {
+    "start": "nodemon server.js"
+  },
+  "keywords": [
+    "gaming",
+    "online-gaming",
+    "gameplay-videos"
+  ],
+  "homepage": "https://github.com/contactinxgamerz-maker/gamingzone#readme",
+  "bugs": {
+    "url": "https://github.com/contactinxgamerz-maker/gamingzone/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/contactinxgamerz-maker/gamingzone.git"
+  },
+  "license": "MIT",
+  "author": "contact.inxgamerz@gmail.com[MANAS]",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.2"
+  }
+}
