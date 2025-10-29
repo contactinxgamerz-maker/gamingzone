@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming Live Stream - Coming Soon</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      position: relative;
+    }
+
+    /* 🎬 Background video */
+    video.background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(0 rem) brightness(60%);
+      z-index: -1;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ff4747;
+      text-shadow: 0 0 25px #ff4747, 0 0 45px #ff0000;
+      margin-bottom: 40px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .countdown div {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+      min-width: 80px;
+    }
+
+    .countdown span {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .countdown label {
+      font-size: 0.9rem;
+      color: #ff8a8a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 25px;
+      font-size: 0.9rem;
+      color: #ccc;
+      text-shadow: 0 0 5px black;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .countdown span {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎮 Background Just Cause 3 short video -->
+  <video autoplay muted loop playsinline class="background">
+    <source src="just-cause3.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div>
+    <h1>🎮 We Are Coming Soon 🎮</h1>
+
+    <div class="countdown">
+      <div><span id="days">0</span><label>Days</label></div>
+      <div><span id="hours">0</span><label>Hours</label></div>
+      <div><span id="minutes">0</span><label>Minutes</label></div>
+      <div><span id="seconds">0</span><label>Seconds</label></div>
+    </div>
+
+    <footer>Get ready for the ultimate Just Cause 3 live stream!</footer>
+  </div>
+
+  <script>
+    // Countdown for 7 days (1 week) from now
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + 7);
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = endDate - now;
+
+      if (distance < 0) {
+        document.querySelector(".countdown").innerHTML = "<h2>We Are Live Now!</h2>";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

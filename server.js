@@ -34,6 +34,8 @@ const corsOptions = {
 
 server.use(cors(corsOptions));
 
+server.use('/', express.static('./server/www'));
+
 // API config
 server.use("/test", (req, res)=>{
   try {
